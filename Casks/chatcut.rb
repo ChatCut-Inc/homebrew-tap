@@ -1,35 +1,34 @@
 cask "chatcut" do
-  version "0.1.0"
-  sha256 "dfc57ea674f1af5415cbd51865599574390688a80850df1ee563034ce1526418"
+  version "0.9.1"
+  on_arm do
+    sha256 "587faa904d02ea5832d6f7e6f75f68beb7db71432cf5d58c29973752e3445aa4"
 
-  url "https://github.com/ChatCut-Inc/chatcut-desktop/releases/download/v#{version}/ChatCut-#{version}-arm64.dmg"
+    url "https://api.chatcut.io/desktop/update/global/ChatCut-0.9.1-arm64-candidate-41623966093-1.dmg"
+  end
+  on_intel do
+    sha256 "c6abca058c1108e23ab2746f87c1fb79e57ac5c8b14236d2ef9fc0d39a5f4d9c"
+
+    url "https://api.chatcut.io/desktop/update/global/ChatCut-0.9.1-x64-candidate-41623966093-1.dmg"
+  end
+
   name "ChatCut"
   desc "AI-powered video editor"
-  homepage "https://chatcut.io"
+  homepage "https://chatcut.io/"
+
+  livecheck do
+    url "https://api.chatcut.io/desktop/update/global/latest-mac.yml"
+    regex(/^version:\s*["']?(\d+\.\d+\.\d+)/i)
+  end
 
   auto_updates true
-  depends_on arch: :arm64
   depends_on macos: ">= :ventura"
 
   app "ChatCut.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/ChatCut.app"]
-  end
-
+  # Preserve Application Support: it contains local projects and user data.
   zap trash: [
-    "~/Library/Application Support/ChatCut",
     "~/Library/Caches/io.chatcut.desktop",
-    "~/Library/Caches/io.chatcut.desktop.ShipIt",
     "~/Library/Logs/ChatCut",
-    "~/Library/Preferences/io.chatcut.desktop.plist",
     "~/Library/Saved Application State/io.chatcut.desktop.savedState",
   ]
-
-  caveats <<~EOS
-    This build is ad-hoc signed (not Apple notarized).
-    The cask strips the macOS quarantine attribute on install so Gatekeeper
-    allows the app to open. A signed + notarized build is on the roadmap.
-  EOS
 end

@@ -1,0 +1,47 @@
+name: Validate ChatCut cask
+
+on:
+  push:
+    paths: [Casks/**, .github/workflows/cask.yml]
+  pull_request:
+    paths: [Casks/**, .github/workflows/cask.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cask:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_FROM_API: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Use the checked-out cask, not the previous release
+        run: |
+          brew tap ChatCut-Inc/tap
+          cp Casks/chatcut.rb "$(brew --repository ChatCut-Inc/tap)/Casks/chatcut.rb"
+      - name: Check cask style and audit
+        run: |
+          brew style --cask ChatCut-Inc/tap/chatcut
+          brew audit --cask ChatCut-Inc/tap/chatcut
+          brew livecheck --cask ChatCut-Inc/tap/chatcut
+      - name: Install the signed offline app with normal quarantine
+        run: |
+          brew install --cask ChatCut-Inc/tap/chatcut
+          codesign --verify --deep --strict /Applications/ChatCut.app
+          codesign -dv --verbose=4 /Applications/ChatCut.app 2>&1 | grep 'TeamIdentifier=7WK2VURFPK'
+          spctl --assess --type execute --verbose=4 /Applications/ChatCut.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' /Applications/ChatCut.app/Contents/Info.plist)" = io.chatcut.desktop
+          expected=$(ruby -ne 'puts $1 if /^  version "([^"]+)"/' Casks/chatcut.rb)
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' /Applications/ChatCut.app/Contents/Info.plist)" = "$expected"
+      - name: Uninstall without deleting local projects
+        run: brew uninstall --cask ChatCut-Inc/tap/chatcut
