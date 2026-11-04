@@ -1,5 +1,6 @@
 cask "chatcut" do
   version "0.9.1"
+
   on_arm do
     sha256 "587faa904d02ea5832d6f7e6f75f68beb7db71432cf5d58c29973752e3445aa4"
 
@@ -21,7 +22,7 @@ cask "chatcut" do
   end
 
   auto_updates true
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "ChatCut.app"
 
