@@ -29,6 +29,7 @@ jobs:
         run: |
           brew tap ChatCut-Inc/tap
           cp Casks/chatcut.rb "$(brew --repository ChatCut-Inc/tap)/Casks/chatcut.rb"
+          brew trust --cask ChatCut-Inc/tap/chatcut
       - name: Check cask style and audit
         run: |
           brew style --cask ChatCut-Inc/tap/chatcut
