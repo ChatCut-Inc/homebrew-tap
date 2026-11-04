@@ -4,12 +4,12 @@ cask "chatcut" do
   on_arm do
     sha256 "587faa904d02ea5832d6f7e6f75f68beb7db71432cf5d58c29973752e3445aa4"
 
-    url "https://api.chatcut.io/desktop/update/global/ChatCut-0.9.1-arm64-candidate-41623966093-1.dmg"
+    url "https://api.chatcut.io/desktop/update/global/ChatCut-#{version}-arm64-candidate-41623966093-1.dmg"
   end
   on_intel do
     sha256 "c6abca058c1108e23ab2746f87c1fb79e57ac5c8b14236d2ef9fc0d39a5f4d9c"
 
-    url "https://api.chatcut.io/desktop/update/global/ChatCut-0.9.1-x64-candidate-41623966093-1.dmg"
+    url "https://api.chatcut.io/desktop/update/global/ChatCut-#{version}-x64-candidate-41623966093-1.dmg"
   end
 
   name "ChatCut"
