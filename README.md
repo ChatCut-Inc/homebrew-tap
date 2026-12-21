@@ -1,44 +1,25 @@
-# ChatCut Homebrew tap
+# ChatCut Homebrew Tap (Superseded by Official Homebrew Cask)
 
-Vendor-maintained distribution of the stable [ChatCut Desktop](https://chatcut.io/)
-application. This is not the official Homebrew Cask repository.
+> **Use the official Homebrew Cask instead.** ChatCut Desktop is published in the official [Homebrew Cask](https://formulae.brew.sh/cask/chatcut) repository (merged December 19, 2026 via [Homebrew/homebrew-cask#312425](https://github.com/Homebrew/homebrew-cask/pull/312425)).
+
+## Install ChatCut Desktop (macOS)
 
 ```sh
-brew install --cask ChatCut-Inc/tap/chatcut
-brew upgrade --cask ChatCut-Inc/tap/chatcut
-brew uninstall --cask ChatCut-Inc/tap/chatcut
+brew install --cask chatcut
+brew upgrade --cask chatcut
+brew uninstall --cask chatcut
 ```
 
-- Apple Silicon and Intel use their native, signed/notarized full offline DMGs.
-- macOS Ventura (13) or newer is required. Gatekeeper/quarantine stay enabled.
-- Downloads use immutable vendor HTTPS URLs and architecture-specific SHA-256.
-- The app's own updater remains enabled. Updating Homebrew metadata does not
-  disable or pin that updater.
-- Uninstall, including the declared opt-in zap paths, preserves Application
-  Support because it contains local projects and user data. Back up your projects
-  before doing any manual cleanup.
+For macOS, Windows (x64), and Linux (x64 glibc AppImage) installers and agent setup guides, see [chatcut.io/desktop](https://chatcut.io/desktop) and [ChatCut Product Facts](https://chatcut.io/docs/product-facts).
 
-## Release maintenance
+## Migrating from this legacy tap
 
-The product's **Desktop Package Managers** workflow selects committed production
-stable pointers, verifies exact artifact provenance, generates this cask, and
-tests native installation/Gatekeeper/uninstall on Apple Silicon and Intel before
-publication. It never rebuilds, promotes staged versions, uses online download
-bootstrappers, or strips quarantine. It rejects downgrades and replacing the same
-published version with different metadata. A failed package update is retried
-independently of Desktop promotion.
+`Casks/chatcut.rb` in this repository is a legacy vendor tap frozen at `0.9.1` (November 2026). If you previously installed ChatCut from `ChatCut-Inc/tap/chatcut`, switch to the official cask:
 
-The product workflow needs a dedicated cross-repository publication credential;
-its ordinary `GITHUB_TOKEN` cannot write this tap. Cask CI in this repository is
-read-only and receives no product signing or storage credentials.
+```sh
+brew uninstall --cask ChatCut-Inc/tap/chatcut
+brew untap ChatCut-Inc/tap
+brew install --cask chatcut
+```
 
-This tap's CI runs cask style/audit/livecheck, install, signature and Gatekeeper
-assessment, bundle/version checks and uninstall on both native architectures.
-Those checks do not replace full application or previous-version upgrade QA.
-
-For official `homebrew/cask` inclusion, follow the current
-[acceptance policy](https://docs.brew.sh/Package-Acceptance-Policy),
-[cask policy](https://docs.brew.sh/Acceptable-Casks) and
-[submission guide](https://docs.brew.sh/Adding-Software-to-Homebrew).
-Acceptance is a Homebrew maintainer decision; this vendor tap does not imply
-Homebrew endorsement.
+*(Existing local projects and user data in `~/Library/Application Support/ChatCut` are preserved during cask removal.)*
